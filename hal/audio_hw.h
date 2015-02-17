@@ -49,6 +49,16 @@
 #define MAX_SUPPORTED_CHANNEL_MASKS 2
 #define DEFAULT_HDMI_OUT_CHANNELS   2
 
+/* Expose microphone selection for testing purposes */
+#define FP_TEST_KEY             "fp_test"
+#define FP_TEST_KEY_PRIMARY     "primary_mic"
+#define FP_TEST_KEY_SECONDARY   "secondary_mic"
+#define FP_TEST_DEFAULT_MIC     0X00000000
+#define FP_TEST_PRIMARY_MIC     0X00000100
+#define FP_TEST_SECONDARY_MIC   0X00000200
+
+static uint32_t mFpTestMicSource = FP_TEST_DEFAULT_MIC;
+
 #define SND_CARD_STATE_OFFLINE 0
 #define SND_CARD_STATE_ONLINE 1
 
@@ -65,7 +75,7 @@ typedef enum {
     USECASE_AUDIO_PLAYBACK_LOW_LATENCY,
     USECASE_AUDIO_PLAYBACK_MULTI_CH,
     USECASE_AUDIO_PLAYBACK_OFFLOAD,
-    
+
     /* FM usecase */
     USECASE_AUDIO_PLAYBACK_FM,
 
