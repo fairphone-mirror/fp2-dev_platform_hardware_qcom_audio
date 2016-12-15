@@ -279,7 +279,7 @@ int equalizer_get_parameter(effect_context_t *context, effect_param_t *p,
 
     case EQ_PARAM_CENTER_FREQ:
         param2 = *param_tmp;
-        iif (param2 < 0 || param2 >= NUM_EQ_BANDS) {
+        if (param2 < 0 || param2 >= NUM_EQ_BANDS) {
            p->status = -EINVAL;
 		   if (param2 < 0) {
                android_errorWriteLog(0x534e4554, "32436341");
